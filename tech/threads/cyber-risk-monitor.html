@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyber Risk Monitor</title>
+<link rel="stylesheet" href="../assets/wtu.css">
+<!-- rp-skin v2 --><!--rp-head--><link rel="stylesheet" href="../../assets/site.css"><script src="../../assets/nav.js" defer></script><script src="../../assets/site.js" defer></script><!--/rp-head--></head>
+<body class="rp rp-wtu"><!--rp-bar--><header class="rp-bar"><div class="rp-bar-in"><a class="rp-brand" href="../../index.html"><span class="rp-mark" aria-hidden="true"></span>Research Pipeline</a><span class="rp-crumb">/ Running threads</span><div class="rp-actions"><div class="rp-nav" data-root="../../"><button type="button" class="rp-navbtn" aria-expanded="false" aria-controls="rp-navpanel" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 6.5h16M4 12h16M4 17.5h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Pages</span></button><div class="rp-navpanel" id="rp-navpanel" role="region" aria-label="All pages" hidden></div></div><noscript><a class="rp-navbtn rp-nojs" href="../../all.html">All pages</a></noscript></div></div></header><!--/rp-bar-->
+<!-- Running page (one-way output), created directly as HTML on 2026-12-03 (no Notion original). Seeded from the 2026-11-12, 2026-11-19 and 2026-11-26 reports. Weekly routine: add the new dated entry at the TOP of the Weekly log. See threads/README.md. -->
+<nav class="site-nav"><a href="../../">← All outputs</a><a href="../index.html">Weekly Tech Updates</a><a href="../power-rankings/index.html">Power Rankings</a></nav>
+<main>
+<h1>Cyber Risk Monitor</h1>
+<p class="muted">Running page. Updated weekly by Sun.</p>
+<h2>Scope</h2>
+<p>Standing thread (f): major cyber threats and trends, AI and agent security, and anything that touches Tyler's stack or crypto. Every entry draws first on John's daily threat-monitor alerts, then each claim is checked against its primary source, and each risk is paired with a control. It ran in the weekly reports for three weeks (<a href="../2026-11-12.html">Nov 12</a>, <a href="../2026-11-19.html">Nov 19</a>, <a href="../2026-11-26.html">Nov 26</a>) and this page opened with the fourth entry; the earlier entries below are copied from those reports. Big stories get a scored item in the Cybersecurity lane or Top Hits, with a one-line pointer here.</p>
+<h2>Weekly log</h2>
+<ul>
+<li><time datetime="2026-12-03">Dec 3, 2026</time> (week of Nov 26–Dec 3) — <a href="../2026-12-03.html">Weekly Tech Updates · 2026-12-03</a>
+<ul>
+<li>CloudSEK's React2Keys campaign (Nov 9–19) used React2Shell (CVE-2025-55182) on unpatched React Server Components and Next.js servers to steal 50,000+ credentials from 19,000+ hosts at 400 organizations, including GitHub tokens, Anthropic, OpenAI and Gemini keys, Claude Code OAuth tokens, cloud keys and crypto exchange API keys; targets were found within minutes of a new TLS certificate. Control: patch, then rotate every secret on the host and check for planted SSH keys, because patching does not revoke stolen keys. <a href="https://www.bleepingcomputer.com/news/security/ai-powered-react2keys-campaign-steals-secrets-from-400-organizations/">BleepingComputer</a></li>
+<li>Docker Sandboxes 0.43.0 up to before 0.55.0 (CVE-2026-136998) re-checked only the AI service, not the destination a developer approved for a third-party agent kit, so an updated kit could receive the real API key with no prompt and a normal-looking log entry; 13 built-in services are affected, including Anthropic, GitHub, OpenAI and Cursor. Control: upgrade to 0.55.0 (Nov 30), review kit credential approvals, and rotate any key used by a kit whose destination changed. <a href="https://www.bleepingcomputer.com/news/security/docker-sandboxes-bug-could-leak-ai-api-keys-via-malicious-updates/">BleepingComputer</a></li>
+<li>NFS2ROOT (CVE-2026-99362) is a 12-year-old heap overflow in the Linux kernel NFS server that gives remote root when nfsd v4.1/4.2 runs on kernels older than 6.12.117, 6.18.61 or 7.3.2 and TCP 2049 is reachable; no exploitation in the wild is reported. Control: install the distro kernel update and reboot, or firewall port 2049 and disable nfs-server if unused. <a href="https://www.bleepingcomputer.com/news/security/new-nfs2root-linux-flaw-can-let-attackers-gain-root-privileges/">BleepingComputer</a></li>
+<li>Pointers: frontier models solving the UK AISI's hardest cyber range is in Top Hits, with the NCSC's control list (shrink internet exposure, patch in hours, passkeys or MFA); the 1Password and SAP GitHub-token breaches are in the Cybersecurity lane. <a href="https://www.ncsc.gov.uk/blogs/major-step-change-in-ais-offensive-cyber-capability-demands-response">NCSC</a></li>
+<li><strong>So what:</strong> the common thread is secrets and exposed edges: keys on web servers, keys handed to agent kits, and old kernel services. Patch first, then rotate, because automated attackers now find the gaps within minutes.</li>
+</ul></li>
+<li><time datetime="2026-11-26">Nov 26, 2026</time> (week of Nov 19–26) — <a href="../2026-11-26.html">Weekly Tech Updates · 2026-11-26</a>
+<ul>
+<li>VMware vCenter CVE-2026-123890, an authentication bypass that Mandiant ties to the suspected Chinese group Armory Castle since September, is fixed in VMSA-2026-0009. Control: patch now; there is no workaround beyond restricting network access to vCenter. <a href="https://www.bleepingcomputer.com/news/security/vmware-patches-vcenter-zero-day-exploited-in-attacks-since-september/">BleepingComputer</a></li>
+<li>Two NGINX HTTP/2 flaws ("nginx2root", CVE-2026-123007 and CVE-2026-123633) allow unauthenticated code execution; one was chained with a Linux kernel bug to escape a Docker container to root; Wiz is not releasing its exploits. Control: run 1.30.7 or 1.31.9 or later, or disable HTTP/2 until patched. <a href="https://www.bleepingcomputer.com/news/security/critical-nginx-nginx2root-bugs-let-attackers-hijack-servers/">BleepingComputer</a></li>
+<li>A malicious OpenPGP key can trigger a memory bug in GPGME before 2.3.0 (CVE-2026-129975), used by most mail clients and Gpg4win; no attacks are reported. Control: update to GPGME 2.3.1 or Gpg4win 5.1.2. <a href="https://thehackernews.com/2026/11/gnupg-warns-critical-gpgme-flaw-could.html">The Hacker News</a></li>
+<li>Cleverbridge, a checkout platform whose clients include Red Hat, Veeam and Parallels, says card numbers, expiry dates and CVVs were copied from its platform. Control: if you bought software through it, watch that card and reissue it if anything looks off. <a href="https://www.bleepingcomputer.com/news/security/cleverbridge-warns-hackers-stole-credit-card-numbers-cvvs-in-data-breach/">BleepingComputer</a></li>
+<li><strong>So what:</strong> patch vCenter and NGINX first, update GPG tooling, and treat software-checkout and vendor-breach emails as phishing bait for the next few weeks.</li>
+</ul></li>
+<li><time datetime="2026-11-19">Nov 19, 2026</time> (week of Nov 12–19) — <a href="../2026-11-19.html">Weekly Tech Updates · 2026-11-19</a>
+<ul>
+<li>Java4Shell (CVE-2026-114938) gives unauthenticated remote code execution in Jira, Confluence, Jenkins and Keycloak on AVX-512 machines. Control: apply Oracle's Nov 17 patch, including Java runtimes bundled in desktop apps (see Top Hits). <a href="https://www.bleepingcomputer.com/news/security/critical-java4shell-flaw-allows-rce-attacks-on-major-java-applications/">BleepingComputer</a></li>
+<li>4,837 hijacked GitHub accounts pushed a CI secret stealer into workflows and npm hooks. Control: 2FA, review tokens, OAuth apps and SSH keys, and rotate repo secrets if anything is off (see Cybersecurity). <a href="https://thehackernews.com/2026/11/4837-hijacked-github-accounts-ran-ci.html">The Hacker News</a></li>
+<li>Amazon caught AI-agent crews hunting LiteLLM, Dify and similar AI gateways for API keys and default admin credentials. Control: keep AI gateways off the public internet and keep provider keys scoped and rotatable. <a href="https://thehackernews.com/2026/11/amazon-uncovers-ai-agent-campaign.html">The Hacker News</a></li>
+<li>Trezor confirmed implants in three Safe 5 wallets sold by a Southeast Asian reseller. Control: buy hardware wallets only from the vendor's own store and apply Trezor's fix. <a href="https://www.bleepingcomputer.com/news/cryptocurrency/trezor-confirms-crypto-stealing-implants-in-three-wallets-releases-fix/">BleepingComputer</a></li>
+<li><strong>So what:</strong> Java4Shell is the one to patch now; the rest is about secrets hygiene for GitHub, AI keys and crypto hardware, each with a cheap control.</li>
+</ul></li>
+<li><time datetime="2026-11-12">Nov 12, 2026</time> (weeks of Oct 31–Nov 12) — <a href="../2026-11-12.html">Weekly Tech Updates · 2026-11-12</a>
+<ul>
+<li>Chrome's eighth exploited zero-day of 2026, CVE-2026-125350, is a use-after-free in the XML component fixed in 157.0.8103.50. Control: update Chrome and every Chromium browser, including the one on Grok Bot's box, and relaunch. <a href="https://thehackernews.com/2026/11/google-issues-chrome-security-update.html">The Hacker News</a></li>
+<li>Six Git flaws include code execution on a recursive clone of a malicious repo (CVE-2026-111760). Control: move to Git 2.56.1 or the patched backport for your series, and avoid recursive clones of untrusted repos until then. <a href="https://github.blog/open-source/git/git-security-vulnerabilities-announced-7/">GitHub</a></li>
+<li>The Fireworks AI breach reached Notion: fewer than 1% of workspaces had Notion AI chat transcripts exposed, and Notion has disabled the affected Insights feature. Control: check Notion for a notice, and rotate any credential ever pasted into a Notion AI chat. <a href="https://thehackernews.com/2026/11/fireworks-ai-breach-widens-to-expose.html">The Hacker News</a></li>
+<li>Apiiro found 1,122 public copies of Claude Code's .claude/settings.local.json holding at least one secret, saved when users pick &quot;don't ask again&quot; on a command that contains a token. Control: rotate first, then gitignore the file and purge it from history. <a href="https://thehackernews.com/2026/11/claude-codes-dont-ask-again-file.html">The Hacker News</a></li>
+<li><strong>So what:</strong> this week's risks sit squarely in Tyler's stack (browser, Git, Notion, coding agents), and all four have a cheap control that can be applied now.</li>
+</ul></li>
+</ul>
+</main>
+<footer class="site-footer">Weekly Tech Updates for Tyler. Every external source link was opened before publishing.</footer>
+<!--rp-foot--><footer class="rp-foot rp-slim"><a href="../../all.html">All pages</a> · <a href="../../archive.html">Past briefs</a> · <a href="../../index.html">Home</a></footer><!--/rp-foot--></body>
+</html>
