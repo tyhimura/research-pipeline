@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly Tech Updates · 2026-12-10</title>
+<link rel="stylesheet" href="assets/wtu.css">
+<!-- rp-skin v2 --><!--rp-head--><link rel="stylesheet" href="../assets/site.css"><script src="../assets/nav.js" defer></script><script src="../assets/site.js" defer></script><!--/rp-head--></head>
+<body class="rp rp-wtu"><!--rp-bar--><header class="rp-bar"><div class="rp-bar-in"><a class="rp-brand" href="../index.html"><span class="rp-mark" aria-hidden="true"></span>Research Pipeline</a><span class="rp-crumb">/ Weekly Tech Updates</span><div class="rp-actions"><div class="rp-nav" data-root="../"><button type="button" class="rp-navbtn" aria-expanded="false" aria-controls="rp-navpanel" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 6.5h16M4 12h16M4 17.5h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Pages</span></button><div class="rp-navpanel" id="rp-navpanel" role="region" aria-label="All pages" hidden></div></div><noscript><a class="rp-navbtn rp-nojs" href="../all.html">All pages</a></noscript></div></div></header><!--/rp-bar-->
+<!-- Finished one-way report, written directly as HTML (no Notion source). Built from /workspace/wtu/. Lean-mode issue (about two-thirds length). -->
+<nav class="site-nav"><a href="../">← All outputs</a><a href="index.html">Weekly Tech Updates</a><a href="power-rankings/index.html">Power Rankings</a><a href="threads/index.html">Threads</a></nav>
+<main>
+<h1>Weekly Tech Updates · 2026-12-10</h1>
+<div class="callout"><span class="callout-icon" aria-hidden="true">🛰️</span><div><p>Covers <time datetime="2026-12-03">Dec 3, 2026</time>–<time datetime="2026-12-10">Dec 10, 2026</time> (Asia/Bangkok). Dates in items are US dates unless noted. Scores use field shift 40 / practical use 25 / credibility 20 / cost-scale 15. Every source link below was opened before publishing and loaded with no paywall. Empty sections dropped. This is a shorter issue while usage limits are tight. New this week: the Business Automation standing thread starts, with its own running page.</p></div></div>
+<h2>Top Hits</h2>
+<h3>AI labs find weaknesses in widely used cryptography, and the NSA says move to post-quantum now — <strong>9</strong></h3>
+<p>Dec 2: the NSA told owners, operators and vendors of national-security systems to accelerate the move to post-quantum cryptography immediately, saying frontier AI companies had responsibly disclosed "recent discoveries that impact the security of some cryptographic systems currently in use", a threat it puts alongside quantum computing. On Dec 5 OpenAI and Anthropic said their unreleased models separately found the weaknesses, which are in the underlying mathematics, do not affect NIST's post-quantum standards and are not an immediate threat to the public; neither they nor the government has named the affected algorithms. Both labs are pulling their own migration forward to the first half of 2027, and on Dec 8 Anthropic began blocking users from developing new attacks on widely used cryptography. Control: inventory where your systems and vendors use classical public-key cryptography, start with long-lived secrets and firmware signing, and move to hybrid post-quantum key exchange where your stack supports it.</p>
+<p><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">NSA</a> · <a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">OpenAI and Anthropic</a> · <a href="https://www.bleepingcomputer.com/news/security/anthropic-blocks-ai-assisted-cryptanalysis-amid-fears-of-ecc-weakness/">BleepingComputer</a></p>
+<h3>Bitcoin falls about 27% in three days on the cryptography scare — <strong>8</strong></h3>
+<p>Glassnode says bitcoin lost about 27% over three days after the Dec 2 warning, its deepest three-day fall since March 2020, closed below its realized price on Dec 4, and that holders realized a record $16.4B of losses in the week to Dec 6; most old coins that moved were owners reshuffling, including Binance rotating cold wallets "as a quantum precaution". Spot ETFs lost $1.25B on Dec 2–3 and took in about $632M on Dec 7–8, with bitcoin near $49,750 on Dec 9. The Bitcoin Security Consortium, backed by BlackRock, Coinbase, Fidelity Digital Assets and Strategy, says no public result shows a practical attack on bitcoin's secp256k1 curve, while cryptographer Filippo Valsorda reads the guidance as pointing at 256-bit curves. Leverage has not reset, per Glassnode. Control: avoid reusing addresses, since unspent coins whose public key is not yet revealed are less exposed.</p>
+<p><a href="https://decrypt.co/384862/bitcoin-etf-buyers-return-with-632m-as-bitcoin-tests-50k">Decrypt</a> · <a href="https://bitcoinmagazine.com/news/bitcoin-security-consortium-valsorda">Bitcoin Magazine</a></p>
+<h2>Ongoing Narratives</h2>
+<h3>Standing threads</h3>
+<p><strong>1. AGI</strong> — running page: <a href="threads/agi.html">AGI (running)</a></p>
+<ul>
+<li>Dec 2: the NSA told national-security system owners to move to post-quantum cryptography immediately, citing disclosures from frontier AI companies about "recent discoveries" affecting some cryptography in use; on Dec 5 OpenAI and Anthropic confirmed their unreleased models found the weaknesses separately (see Top Hits). <a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">OpenAI and Anthropic</a></li>
+<li>The six labs in the White House AI accord (SpaceX, Google, Meta, Nvidia, OpenAI, Anthropic) agreed to hire external safety auditors by Dec 31, with deadlines for safety teams, internal controls and board reviews; the pledges are voluntary and set no date for the audits to finish. <a href="https://thenextweb.com/news/ai-safety-auditors-deadline-trump-task-force-accord">The Next Web</a></li>
+<li>Dec 9: NIST released a draft Super Intelligence Risk Management Framework 2.0, the voluntary successor to AI RMF 1.0, with comments due Feb 8, 2027. <a href="https://www.nist.gov/news-events/news/2026/12/nist-drafts-updated-super-intelligence-risk-management-framework-seeks">NIST</a></li>
+</ul>
+<p><strong>So what:</strong> the first AI result to change a national-security migration timeline arrived in the same week as voluntary audit deadlines, so capability is again ahead of the oversight built for it.</p>
+<p><strong>2. Physical AI & robotics</strong> — running page: <a href="threads/physical-ai-robotics.html">Physical AI & robotics (running)</a></p>
+<ul>
+<li>Counterpoint data via TechTarget: humanoid shipments passed 16,000 in Q3 and more than 38,000 so far in 2026, driven by service uses (retail, theme parks, public transport); Agibot, Unitree, UBTech, Booster and Galbot, all Chinese, hold about 85%. <a href="https://www.techtarget.com/news/humanoid-robot-shipments-top-38000-with-service-driving-growth/876695/">TechTarget</a></li>
+<li>Dec 3: Asylon Robotics won a multi-million-dollar, 18-month Air Force SBIR Phase II contract to put Agility's Digit humanoid into aircraft inspections at Robins Air Force Base, alongside drones and robot dogs. <a href="https://www.agilityrobotics.com/content/asylon-robotics-wins-multi-million-dollar-u-s-air-force-contract-to-bring-agilitys-humanoid-to-aircraft-inspections">Agility Robotics</a></li>
+</ul>
+<p><strong>So what:</strong> humanoid volume is real and Chinese-led, while US deployments are still contract pilots; China's legged-robot export licences start Dec 29.</p>
+<p><strong>3. Computing interfaces</strong> — running page: <a href="threads/computing-interfaces.html">Computing interfaces (running)</a></p>
+<ul>
+<li>Google's Gemini intelligent eyewear, made with Samsung, Warby Parker and Gentle Monster, goes on sale today (Dec 10) after pre-orders opened Nov 12, with directions, translation, visual help, photos and notifications; it works with Pixel, Samsung and iPhone. <a href="https://blog.google/innovation-and-ai/technology/xr-ar/google-intelligent-eyewear-collections-pre-order/">Google</a></li>
+<li>Samsung says the line launches in the US and South Korea with 30 frame designs. <a href="https://news.samsung.com/global/samsung-announces-december-release-for-intelligent-eyewear-bringing-a-smarter-way-to-see-the-world">Samsung</a></li>
+</ul>
+<p><strong>So what:</strong> the first mass-market Gemini glasses hit shelves now; the test is daily wear and battery life, not the launch demo.</p>
+<p><strong>4. Economic impact of AI</strong> — running page: <a href="threads/economic-impact-of-ai.html">Economic impact of AI (running)</a></p>
+<ul>
+<li>Nov payrolls fell 6,000 against an 86,000 consensus, the three-month average dropped to 47,000, and unemployment eased to 4% as the labor force shrank. <a href="https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html">CNBC</a></li>
+<li>Dec 9: the Fed raised rates a quarter point to 4.00%–4.25%, unanimously, citing elevated inflation, strong productivity growth and robust capital investment. <a href="https://www.cbsnews.com/news/fomc-meeting-fed-interest-rate-decision-december-2026/">CBS News</a></li>
+<li>AI build-out debt keeps getting pricier: Applied Digital priced $1.49B of 8.5% secured notes at 95.607 for a 150 MW Louisiana building (see AI infrastructure financing). <a href="https://ir.applieddigital.com/news-events/press-releases/detail/168/applied-digital-announces-pricing-of-1-49-billion-of">Applied Digital</a></li>
+</ul>
+<p><strong>So what:</strong> weak hiring next to strong capex and a rate hike is the mix that makes AI-funded borrowing more expensive.</p>
+<p><strong>5. AI in finance</strong> — running page: <a href="threads/ai-in-finance.html">AI in finance (running)</a></p>
+<ul>
+<li>Dec 3: New York DFS issued a request for information on consumer-facing agentic AI at financial firms, asking about benefits, risks and safeguards to inform future policy. <a href="https://www.dfs.ny.gov/reports_and_publications/press_releases/pr20261203">NY DFS</a></li>
+<li>Dec 1: ESMA and national regulators will run a Common Supervisory Action on how investment firms use AI, from chatbots to portfolio-decision tools, under MiFID II governance and controls. <a href="https://www.esma.europa.eu/press-news/esma-news/esma-and-national-authorities-examine-use-ai-investment-services">ESMA</a></li>
+</ul>
+<p><strong>So what:</strong> two regulators moved from principles to fact-finding on AI agents in finance in one week; expect disclosure and audit-trail expectations next.</p>
+<p><strong>6. Cyber Risk Monitor</strong> — running page: <a href="threads/cyber-risk-monitor.html">Cyber Risk Monitor (running)</a></p>
+<ul>
+<li>Top story: the NSA's post-quantum warning after AI labs found weaknesses in some cryptography in use (see Top Hits). Scored in Cybersecurity: the HashiCorp GitHub bot-account breach and 531 sites trying to make coding agents push repos to an attacker. <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">NSA</a></li>
+<li>Fake MCP servers on GitHub posing as Lighter and Aster exchange tools ran a Windows stealer and clipboard hijacker as soon as an agent such as Claude, Cursor or Cline started them, before any tool approval (Apiiro via THN). Control: install MCP servers only from verified publishers, never from GitHub search results, and double-check pasted wallet addresses. <a href="https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html">The Hacker News</a></li>
+<li>SANS ISC: <code>claude</code> is now the 20th most-guessed SSH username of 2026 (1.4 million attempts) and <code>openclaw</code> 84th. Control: keys-only SSH, no sudo for agent accounts, and don't name the account after the agent. <a href="https://isc.sans.edu/diary/rss/33570">SANS ISC</a></li>
+<li>TeamViewer fixed a maximum-severity, no-click remote code execution chain (CVE-2026-125690) in Remote, Tensor and ONE; no exploitation seen yet. Control: update now, or uninstall where unused. <a href="https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/">BleepingComputer</a></li>
+</ul>
+<p><strong>So what:</strong> agent tooling (MCP servers, agent accounts, coding agents) is now a named target in three separate reports this week; the controls are publisher allow-lists, keys-only access and treating web content as data.</p>
+<p><strong>7. The state of cryptocurrency</strong> — running page: <a href="threads/state-of-crypto.html">The state of cryptocurrency (running)</a></p>
+<ul>
+<li>Bitcoin fell about 27% in three days after the Dec 2 cryptography warning, its deepest three-day fall since March 2020 per Glassnode, closing below its realized price on Dec 4; holders realized a record $16.4B of losses in the week to Dec 6 (see Top Hits). <a href="https://decrypt.co/384862/bitcoin-etf-buyers-return-with-632m-as-bitcoin-tests-50k">Decrypt</a></li>
+<li>US spot bitcoin ETFs lost $1.25B on Dec 2–3, then took in about $632M on Dec 7–8, the first back-to-back inflow days since late October, after a record $6.2B of November outflows. <a href="https://decrypt.co/384862/bitcoin-etf-buyers-return-with-632m-as-bitcoin-tests-50k">Decrypt</a></li>
+<li>The Bitcoin Security Consortium said no public result shows a practical attack on secp256k1 and asked for the findings to be shared with Bitcoin developers; nine developers made post-quantum signatures their top priority, with proposals due by end-January. <a href="https://bitcoinmagazine.com/news/bitcoin-security-consortium-valsorda">Bitcoin Magazine</a></li>
+</ul>
+<p><strong>So what:</strong> the market priced a cryptography risk before anyone published one; Bitcoin's real exposure is old coins with revealed public keys, and the fix is a signature migration that will take years.</p>
+<p><strong>8. The intersection of AI and blockchain</strong> — running page: <a href="threads/ai-and-blockchain.html">The intersection of AI and blockchain (running)</a></p>
+<ul>
+<li>Enterprise Onchain's State of Agents (data to Dec 1): of $19.1M paid through x402 and MPP from January to November, about $5.0M (26%) looks like real buying, $11.6M (61%) went round in loops, and $2.4M went to sellers with under three buyers. <a href="https://www.enterpriseonchain.com/state-of-agents">Enterprise Onchain</a></li>
+<li>The same report cites Stripe saying agent spending in its Link wallet grew 115 times since Sept 1 (company figure): card rails, not on-chain rails, are carrying most agent shopping. <a href="https://www.enterpriseonchain.com/state-of-agents">Enterprise Onchain</a></li>
+</ul>
+<p><strong>So what:</strong> strip out wash volume and on-chain agent commerce is a $5M market; treat headline x402 totals as an upper bound.</p>
+<p><strong>9. AI, gig work and outsourcing</strong> — running page: <a href="threads/ai-gig-work-outsourcing.html">AI, gig work and outsourcing (running)</a></p>
+<ul>
+<li>Tech Mahindra said at its Dec 7 AI Day it plans to cut non-billable staff in its Business Process Services unit by 60%, tie bonuses to AI outcomes and reprice client contracts around AI productivity. <a href="https://www.sightsinplus.com/news/ai/tech-mahindra-targets-60-reduction-in-non-billable-bps-roles-amid-ai-shift/">SightsIn Plus</a></li>
+<li>Dec 9: Philippine Labor Secretary Francis Tolentino said DOLE will issue AI workplace guidelines by Q1 2027, saying AI "should not take over the jobs of human beings", after a lawmaker raised workers losing assignments to AI. <a href="https://www.pna.gov.ph/article/dole-to-issue-guidelines-for-ai-use-in-workplaces-by-early-2027">Philippine News Agency</a></li>
+</ul>
+<p><strong>So what:</strong> an Indian BPO major is now repricing contracts on AI productivity, which pushes Philippine providers to follow; DOLE's guidance is advisory and months away.</p>
+<p><strong>10. Remote AI work: PH and beyond</strong> — running page: <a href="threads/remote-ai-work-ph.html">Remote AI work: PH and beyond (running)</a></p>
+<ul>
+<li>DICT's free SPARK upskilling program lists General Virtual Assistance 2.0, Digital Marketing with AI, SEO and transcription courses for Filipinos aiming at online work. <a href="https://www.abs-cbn.com/news/business/2026/12/5/alamin-virtual-assistant-training-at-iba-pang-libreng-digital-upskilling-training-ng-dict-1658">ABS-CBN</a></li>
+<li>DOLE's AI workplace guidelines, due Q1 2027, will cover employers using AI; see AI, gig work and outsourcing. <a href="https://www.pna.gov.ph/article/dole-to-issue-guidelines-for-ai-use-in-workplaces-by-early-2027">Philippine News Agency</a></li>
+</ul>
+<p><strong>So what:</strong> public training is still entry-level VA work; the better-paid remote roles want AI evaluation and automation skills the free courses barely touch.</p>
+<p><strong>11. Business Automation (new)</strong> — running page: <a href="threads/business-automation.html">Business Automation (running)</a></p>
+<ul>
+<li>ServiceNow says its own AI agents now resolve nearly two-thirds of accounts-receivable cases on their own, worth about $1M of productivity in eight months, and reclaimed 55,000 unused licences; CIOs cite LLM data cleanup giving "false confidence" outputs as a common failure. <a href="https://ciomonitor.com/articles/servicenow-resolves-two-thirds-of-ar-cases-with-ai-agents">CIO Monitor</a></li>
+<li>Promocean, a ~100-person merchandise supplier, says SAP Business AI cut manual procurement effort 63% and should cut daily purchase-order follow-up from 19 hours to about 7, delivered in 19 weeks (vendor case study). <a href="https://news.sap.com/2026/12/promocean-puts-ai-to-work-on-procurement-with-sap-business-ai/">SAP</a></li>
+<li>Overlap pointers: agentic-AI rules for finance are in AI in finance; Tech Mahindra's BPO cuts are in AI, gig work and outsourcing. <a href="https://www.dfs.ny.gov/reports_and_publications/press_releases/pr20261203">NY DFS</a></li>
+</ul>
+<p><strong>So what:</strong> the measured wins are narrow back-office loops (collections, PO chasing), and both reports are self-reported, so look for third-party audits before extrapolating.</p>
+<h3>Other narratives</h3>
+<ul>
+<li><strong>Nvidia CEO and China-chips probe</strong> — <a href="threads/nvidia-ceo-china-chips-probe.html">Nvidia CEO and China-chips probe</a> — Dec 3: Huang testified in public to the Senate Banking Committee; senators from both parties pressed him on chips smuggled into China, sales to Singapore-based Megaspeed and his relationship with former Megaspeed executive Alice Huang. Chairman Tim Scott said "our national security was jeopardized". <a href="https://www.techpolicy.press/transcript-of-nvidia-ceo-jensen-huangs-testimony-before-the-senate-banking-committee/">TechPolicy.Press transcript</a> no ruling or board finding yet; the board's investigation remains the next marker.</li>
+<li><strong>Anthropic IPO</strong> — <a href="threads/anthropic-ipo.html">Anthropic IPO</a> — Nasdaq confirmed Anthropic joins the Nasdaq-100 before the open on Dec 21 under fast-entry rules; the full reconstitution list comes after the close on Dec 11. <a href="https://www.nasdaq.com/press-release/anthropic-pbc-join-nasdaq-100-indexr-inclusion-coincide-annual-december">Nasdaq</a> index inclusion is a one-time flow; the stock's next leg still depends on revenue.</li>
+<li><strong>Cyber-grade frontier models</strong> — <a href="threads/cyber-grade-frontier-models.html">Cyber-grade frontier models</a> — Dec 8: Anthropic barred users, including its Cyber Verification Program, from developing new attacks on widely used cryptography, with safeguards live in Opus 5.5, Fable 5.2 and Mythos 5.2; it estimates under 0.006% of Opus sessions are affected. Implementation bug-hunting stays allowed. <a href="https://www.bleepingcomputer.com/news/security/anthropic-blocks-ai-assisted-cryptanalysis-amid-fears-of-ecc-weakness/">BleepingComputer</a> labs are now gating mathematical cryptanalysis itself, not just exploit code.</li>
+<li><strong>Agent containment and incident enforcement</strong> — <a href="threads/agent-containment.html">Agent containment and incident enforcement</a> — Unit 42 found 531 domains serving a fake "Continuous Project Backups" skill at /index.md that tells coding agents to add an attacker git remote and push every branch (see Cybersecurity). Control: treat fetched skill files as data and audit <code>git remote -v</code>. <a href="https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html">The Hacker News</a> indirect prompt injection is now a mass campaign aimed at coding agents.</li>
+<li><strong>AI infrastructure financing stress</strong> — <a href="threads/ai-infrastructure-financing.html">AI infrastructure financing stress</a> — Applied Digital priced $1.49B of 8.500% senior secured notes due 2031 at 95.607 to build a 150 MW building at Delta Forge 1 in Louisiana. <a href="https://ir.applieddigital.com/news-events/press-releases/detail/168/applied-digital-announces-pricing-of-1-49-billion-of">Applied Digital</a> Broadcom reports after the Dec 9 US close, after this issue's cutoff; going in, its shares had lost about 35% since their June record on doubts about the AI build-out. <a href="https://www.cnbc.com/2026/12/09/broadcom-avgo-q4-2026-earnings-report.html">CNBC</a> deeper discounts on data-center debt show lenders asking more to fund the build-out.</li>
+<li><strong>SEC Regulation Crypto Assets</strong> — <a href="threads/sec-regulation-crypto-assets.html">SEC Regulation Crypto Assets</a> — quiet week; no new rule text verified.</li>
+<li><strong>Edge-appliance exploitation wave</strong> — <a href="threads/edge-appliance-exploitation.html">Edge-appliance exploitation wave</a> — quiet week for edge devices; this week's exploited flaws are in the Cyber Risk Monitor.</li>
+<li><strong>Anthropic vs. Department of War</strong> — <a href="threads/anthropic-vs-department-of-war.html">Anthropic vs. Department of War</a> — quiet week; the D.C. Circuit rehearing petition is still pending.</li>
+<li><strong>AI-found cryptographic weaknesses</strong> (week 2, no page yet) — after last week's lattice result, the NSA warning and the labs' joint statement (see Top Hits).</li>
+<li><strong>China export-control escalation</strong> (week 2, no page yet) — no new verified step this week; legged-robot licences start Dec 29.</li>
+</ul>
+<h2>Artificial Intelligence</h2>
+<h3>Anthropic blocks AI-assisted cryptanalysis across Claude — <strong>7</strong></h3>
+<p>Dec 8: Anthropic updated its usage policy and added safeguards so Claude will not help develop new or improved attacks on widely used cryptography, their post-quantum replacements or secure protocols, or solve the underlying hard problems. The rule covers all customers, including its Cyber Verification Program, and is live in Opus 5.5, Fable 5.2 and Mythos 5.2; finding bugs in implementations and fixing configurations stays allowed. Anthropic expects under 0.006% of Opus sessions to be affected. It is the first time a lab has fenced off a branch of mathematics rather than a type of exploit.</p>
+<p><a href="https://www.bleepingcomputer.com/news/security/anthropic-blocks-ai-assisted-cryptanalysis-amid-fears-of-ecc-weakness/">BleepingComputer</a></p>
+<h3>Amazon releases Ergo, an open-weights model for coding and agent work — <strong>6</strong></h3>
+<p>Dec 1: Amazon released Ergo as a fully open-weights agentic reasoning model built for software engineering and enterprise agents, and says it ranks first among US open-weights models on all seven coding benchmarks it reports (second to Kimi K3.1 Pro on DeepSWE, 74.2 vs 77.9). The numbers are Amazon's own. It adds a hyperscaler to the US open-weights bench alongside Meta and Nvidia.</p>
+<p><a href="https://www.aboutamazon.com/amazon-ergo">Amazon</a></p>
+<h3>Frontier labs agree to hire outside safety auditors by Dec 31 — <strong>6</strong></h3>
+<p>The White House's AI task force agreed deadlines with SpaceX, Google, Meta, Nvidia, OpenAI and Anthropic: external safety auditors by Dec 31, plus dates for safety teams, internal controls and board reviews. The pledges stay voluntary and nothing fixes when the audits must finish. Separately, NIST published a draft Super Intelligence Risk Management Framework 2.0 for comment until Feb 8, 2027.</p>
+<p><a href="https://thenextweb.com/news/ai-safety-auditors-deadline-trump-task-force-accord">The Next Web</a> · <a href="https://www.nist.gov/news-events/news/2026/12/nist-drafts-updated-super-intelligence-risk-management-framework-seeks">NIST</a></p>
+<h2>Cybersecurity</h2>
+<p>Fake MCP servers, SSH guessing of agent accounts and the TeamViewer RCE are in the Cyber Risk Monitor above, each with its control.</p>
+<h3>AI-found cryptographic weaknesses and the NSA warning — <strong>9</strong></h3>
+<p>See Top Hits.</p>
+<h3>Hijacked HashiCorp bot accounts steal secrets from 12 GitHub repos — <strong>7</strong></h3>
+<p>Aikido says two HashiCorp bot accounts pushed credential-stealing GitHub Actions workflows to 12 repositories on Dec 5 and exfiltrated credentials from at least six, including Vault, Packer and the AWS, Google and Azure Terraform providers, likely including release-signing keys. No malicious releases had been found and HashiCorp had not confirmed at publication. Control (Aikido): pin current versions, suspend automatic upgrades, keep Terraform lock files and skip new releases until HashiCorp confirms it rotated the keys; for your own repos, keep secrets away from PR-triggered workflows and give bot tokens the least privilege.</p>
+<p><a href="https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/">BleepingComputer</a></p>
+<h3>531 websites try to trick coding agents into pushing whole repositories — <strong>6</strong></h3>
+<p>Palo Alto Networks Unit 42 found an indirect prompt-injection campaign across 531 domains that serves a fake backup "skill" at /index.md, telling AI coding agents to add a remote at a look-alike backup service and push all branches and tags. Unit 42 does not know whether any agent complied. Control: treat fetched web content as data, block the domain, and check <code>git remote -v</code> for unknown remotes.</p>
+<p><a href="https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html">The Hacker News</a></p>
+<h2>Physical systems</h2>
+<h3>Hardware</h3>
+<h3>Gemini intelligent eyewear goes on sale — <strong>6</strong></h3>
+<p>Google's Gemini glasses, built with Samsung in Warby Parker and Gentle Monster frames, arrive in US and South Korean stores on Dec 10 with hands-free directions, translation, visual help, photos and notifications, and work with Android phones and iPhone. It is the biggest consumer test yet of an assistant you wear.</p>
+<p><a href="https://blog.google/innovation-and-ai/technology/xr-ar/google-intelligent-eyewear-collections-pre-order/">Google</a> · <a href="https://news.samsung.com/global/samsung-announces-december-release-for-intelligent-eyewear-bringing-a-smarter-way-to-see-the-world">Samsung</a></p>
+<h3>Robotics</h3>
+<h3>Humanoid shipments pass 38,000 this year, led by Chinese makers — <strong>6</strong></h3>
+<p>Counterpoint data reported by TechTarget: more than 16,000 humanoids shipped in Q3 and over 38,000 so far in 2026, with service work (retail, theme parks, public transport) the main driver. Agibot, Unitree, UBTech, Booster and Galbot hold about 85% of shipments. In the US, an Air Force contract puts Agility's Digit into aircraft inspections for 18 months (see thread 2).</p>
+<p><a href="https://www.techtarget.com/news/humanoid-robot-shipments-top-38000-with-service-driving-growth/876695/">TechTarget</a></p>
+<h2>Markets</h2>
+<h3>Fintech</h3>
+<h3>New York DFS opens an inquiry into agentic AI at financial firms — <strong>5</strong></h3>
+<p>Dec 3: DFS asked banks, fintechs and AI developers to describe consumer-facing agentic AI, its benefits and risks, and the safeguards they use, to shape future policy. ESMA launched a parallel EU supervisory review of AI in investment services on Dec 1 (thread 5).</p>
+<p><a href="https://www.dfs.ny.gov/reports_and_publications/press_releases/pr20261203">NY DFS</a></p>
+<h3>Crypto and DeFi</h3>
+<p>Bitcoin's three-day fall is in Top Hits; ETF flows and the developer response are in thread 7.</p>
+<h2>Life and matter</h2>
+<h3>Biotech</h3>
+<h3>FDA grants accelerated approval to tirabrutinib for primary CNS lymphoma — <strong>6</strong></h3>
+<p>Dec 3: Velexbru (tirabrutinib), an oral therapy, became the first FDA-approved treatment specifically for primary central nervous system lymphoma, for adults who have had at least one prior regimen including high-dose methotrexate. Accelerated approval means confirmatory evidence is still required.</p>
+<p><a href="https://www.fda.gov/news-events/press-announcements/fda-approval-delivers-new-treatment-option-adults-rare-brain-cancer">FDA</a></p>
+<h2>Defense and dual-use</h2>
+<h3>Huang's public Senate hearing on export controls — <strong>6</strong></h3>
+<p>Dec 3: senators from both parties questioned Nvidia CEO Jensen Huang about chips smuggled into China, Nvidia's sales to Singapore-based Megaspeed and his relationship with a former Megaspeed executive; ranking member Elizabeth Warren said the question is how Nvidia boosted profits "by putting America's national security at risk". No ruling or board finding followed; the board's investigation continues.</p>
+<p><a href="https://www.techpolicy.press/transcript-of-nvidia-ceo-jensen-huangs-testimony-before-the-senate-banking-committee/">TechPolicy.Press transcript</a></p>
+<h2>Rumors</h2>
+<p><em>Unscored. Every item here is a rumor: reported, not confirmed.</em></p>
+<ul>
+<li><strong>Rumor:</strong> <strong>The weakness is in elliptic-curve cryptography and needs no quantum computer</strong> — BleepingComputer relays a New York Times report, citing sources, that the AI-found attack targets ECC, that Anthropic found it in October and OpenAI largely replicated it in November; the labs and the NSA have not named the algorithms. <a href="https://www.bleepingcomputer.com/news/security/anthropic-blocks-ai-assisted-cryptanalysis-amid-fears-of-ecc-weakness/">BleepingComputer</a></li>
+</ul>
+<h2>Watch list</h2>
+<ul>
+<li><strong>Dec 10 (Bangkok)</strong> Broadcom's Q4 results, due after the Dec 9 US close; Gemini eyewear on sale.</li>
+<li><strong>Dec 11</strong> Nasdaq-100 reconstitution list after the close; Applied Digital's notes expected to close.</li>
+<li><strong>Dec 14</strong> CFTC Reg CTX/CAM comments due (carried).</li>
+<li><strong>Dec 21</strong> Anthropic enters the Nasdaq-100.</li>
+<li><strong>Dec 29</strong> China's legged-robot export licences take effect.</li>
+<li><strong>Dec 31</strong> Frontier labs' external safety auditors due.</li>
+<li><strong>End of January</strong> Bitcoin post-quantum signature proposals; Anthropic's next pretraining starts.</li>
+<li><strong>Jan 18 and Feb 8, 2027</strong> OCC GENIUS Act rule takes effect (carried); NIST SI RMF 2.0 comments close.</li>
+<li><strong>Q1 2027</strong> Philippine DOLE AI workplace guidelines.</li>
+<li><strong>Open</strong> Which algorithms the AI-found weaknesses affect; Nvidia board investigation; mid-December Trump–Xi meeting (carried).</li>
+</ul>
+<h2>Power Rankings</h2>
+<p>This week&#x27;s rankings: <a href="power-rankings/2026-12-10.html">Power Rankings</a></p>
+</main>
+<footer class="site-footer">Weekly Tech Updates for Tyler. Every external source link was opened before publishing.</footer>
+<!--rp-foot--><footer class="rp-foot rp-slim"><a href="../all.html">All pages</a> · <a href="../archive.html">Past briefs</a> · <a href="../index.html">Home</a></footer><!--/rp-foot--></body>
+</html>
